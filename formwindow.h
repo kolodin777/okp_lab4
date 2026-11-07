@@ -7,6 +7,7 @@
 
 class QFormLayout;
 class QVBoxLayout;
+class QHBoxLayout;
 class QLabel;
 class QComboBox;
 class QCheckBox;
@@ -19,12 +20,23 @@ public:
     explicit FormWindow(QWidget *parent = nullptr);
     ~FormWindow() override;
 
+protected:
+    void resizeEvent(QResizeEvent *event) override;
+
 private slots:
     void setCompactMode();
     void setComfortableMode();
+    void toggleDescriptionPolicy();
+    void toggleAgePolicy();
+    void dumpSizePolicies();
+    void dumpSizes();
+    void onAccept();
+    void onReject();
 
 private:
     void setupUi();
+    static QString policyName(QSizePolicy::Policy p);
+
     AdaptiveLineEdit m_name;
     AdaptiveLineEdit m_email;
     AdaptiveLineEdit m_age;
